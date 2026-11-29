@@ -286,118 +286,24 @@ footer {
     </div>
 
     <div class="actions">
-        <button class="primary" onclick="spinArticle()">
-            Spin Article
-        </button>
+        
+<div class="actions">
+    <button class="primary" onclick="spinArticle()">
+        Spin Article
+    </button>
 
-        <button class="secondary" onclick="copyOutput()">
-            Copy Output
-        </button>
+    <button class="secondary" onclick="generateArticleSpintax()">
+        Generate Spintax
+    </button>
 
-        <button class="secondary" onclick="clearText()">
-            Clear All
-        </button>
-    </div>
+    <button class="secondary" onclick="copyOutput()">
+        Copy Output
+    </button>
 
-    <p class="status" id="status"></p>
-</section>
-
-<section class="features" id="features">
-    <h2>Why Use Article Spinner?</h2>
-
-    <div class="feature-grid">
-        <div class="feature">
-            <h3>Easy to Use</h3>
-            <p>Simple interface for quick article editing.</p>
-        </div>
-
-        <div class="feature">
-            <h3>Free Access</h3>
-            <p>Use the basic text tool without registration.</p>
-        </div>
-
-        <div class="feature">
-            <h3>Fast Results</h3>
-            <p>Generate text variations with one click.</p>
-        </div>
-    </div>
-</section>
-
-<footer>
-    <p>© 2026 ArticleSpinner. All Rights Reserved.</p>
-</footer>
-
-<script>
-const input = document.getElementById("inputText");
-const output = document.getElementById("outputText");
-
-function countWords(text) {
-    const trimmed = text.trim();
-    return trimmed ? trimmed.split(/\s+/).length : 0;
-}
-
-function updateCounters() {
-    document.getElementById("inputCount").textContent =
-        countWords(input.value) + " words | " +
-        input.value.length + " characters";
-
-    document.getElementById("outputCount").textContent =
-        countWords(output.value) + " words | " +
-        output.value.length + " characters";
-}
-
-input.addEventListener("input", updateCounters);
-output.addEventListener("input", updateCounters);
-
-function spinArticle() {
-    const text = input.value.trim();
-
-    if (!text) {
-        document.getElementById("status").textContent =
-            "Please enter an article first.";
-        return;
-    }
-
-    // This is a basic demo, not an advanced spinner.
-    const sentences = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [text];
-
-    output.value = sentences.map(sentence => {
-        return sentence.trim();
-    }).join(" ");
-
-    updateCounters();
-
-    document.getElementById("status").textContent =
-        "Demo output generated. Advanced spinning engine will be added later.";
-}
-
-async function copyOutput() {
-    if (!output.value.trim()) {
-        document.getElementById("status").textContent =
-            "Nothing to copy.";
-        return;
-    }
-
-    try {
-        await navigator.clipboard.writeText(output.value);
-        document.getElementById("status").textContent =
-            "Output copied successfully!";
-    } catch (error) {
-        output.select();
-        document.getElementById("status").textContent =
-            "Select and copy the output manually.";
-    }
-}
-
-function clearText() {
-    input.value = "";
-    output.value = "";
-    updateCounters();
-
-    document.getElementById("status").textContent =
-        "All text cleared.";
-}
-</script>
+    <button class="secondary" onclick="clearText()">
+        Clear All
+    </button>
+</div>
 
 </body>
 </html>
