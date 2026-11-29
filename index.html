@@ -447,6 +447,7 @@ function spinSpintax(text) {
   return result;
 }
 
+
 function generateArticleSpintax() {
   const text = input.value.trim();
 
@@ -455,113 +456,63 @@ function generateArticleSpintax() {
     return;
   }
 
-  output.value = text.replace(/\b[A-Za-z]+\b/g, word => {
-    const choices = synonyms[word.toLowerCase()];
+  const extremeSynonyms = {
+    good: ["great", "excellent", "beneficial", "valuable", "positive", "favorable", "quality", "effective"],
+    bad: ["poor", "negative", "unfavorable", "unsuitable", "weak", "inferior", "damaging"],
+    important: ["essential", "significant", "crucial", "vital", "valuable", "necessary", "meaningful", "key"],
+    easy: ["simple", "straightforward", "effortless", "uncomplicated", "convenient", "accessible"],
+    fast: ["quick", "rapid", "speedy", "swift", "prompt", "efficient"],
+    beautiful: ["attractive", "lovely", "appealing", "elegant", "gorgeous", "charming"],
+    big: ["large", "huge", "substantial", "massive", "considerable", "extensive"],
+    small: ["tiny", "little", "compact", "minor", "limited", "modest"],
+    help: ["assist", "support", "guide", "aid", "facilitate", "encourage"],
+    improve: ["enhance", "upgrade", "develop", "strengthen", "refine", "optimize"],
+    useful: ["helpful", "beneficial", "practical", "valuable", "effective", "advantageous"],
+    create: ["produce", "develop", "generate", "build", "construct", "form"],
+    use: ["utilize", "apply", "employ", "implement", "adopt", "operate"],
+    buy: ["purchase", "acquire", "obtain", "shop for", "invest in"],
+    start: ["begin", "launch", "commence", "initiate", "introduce"],
+    show: ["display", "present", "demonstrate", "illustrate", "reveal"],
+    make: ["build", "create", "produce", "develop", "form", "prepare"],
+    learn: ["study", "understand", "discover", "explore", "master"],
+    choose: ["select", "pick", "decide on", "opt for", "identify"],
+    popular: ["famous", "well-known", "widely used", "recognized", "trending"],
+    article: ["content", "post", "write-up", "publication", "piece"],
+    website: ["site", "web platform", "online platform", "web resource"],
+    service: ["solution", "offering", "assistance", "support", "provision"],
+    quality: ["standard", "excellence", "caliber", "value", "performance"],
+    effective: ["successful", "productive", "efficient", "powerful", "valuable"],
+    reliable: ["dependable", "trustworthy", "consistent", "credible", "stable"],
+    simple: ["easy", "basic", "straightforward", "clear", "uncomplicated"],
+    modern: ["contemporary", "current", "advanced", "up-to-date", "present-day"],
+    information: ["details", "knowledge", "data", "insight", "facts"],
+    method: ["approach", "technique", "strategy", "process", "procedure"],
+    result: ["outcome", "effect", "consequence", "achievement", "response"],
+    option: ["choice", "alternative", "possibility", "solution", "selection"],
+    provide: ["offer", "deliver", "supply", "present", "furnish"],
+    need: ["require", "want", "demand", "call for"],
+    clear: ["understandable", "obvious", "plain", "evident", "transparent"],
+    many: ["numerous", "several", "multiple", "various", "countless"],
+    best: ["finest", "leading", "top", "excellent", "outstanding"],
+    new: ["fresh", "recent", "latest", "modern", "updated"],
+    helpfully: ["usefully", "effectively", "beneficially"],
+    important: ["essential", "crucial", "vital", "significant", "key"]
+  };
+
+  output.value = text.replace(/\b[A-Za-z][A-Za-z'-]*\b/g, word => {
+    const choices = extremeSynonyms[word.toLowerCase()];
+
     if (!choices) return word;
 
-    const variations = choices.map(item =>
-      matchCase(word, item)
-    );
+    const variations = choices.map(item => matchCase(word, item));
 
     return "{" + [word, ...variations].join("|") + "}";
   });
 
   updateCounters();
-  setStatus("Spintax generated successfully!");
+  setStatus("Extreme Spintax generated successfully!");
 }
 
-function spinArticle() {
-  const text = input.value.trim();
-
-  if (!text) {
-    setStatus("Please enter an article first.");
-    return;
-  }
-
-  output.value = replaceWords(spinSpintax(text));
-  updateCounters();
-  setStatus("Article variation generated!");
-}
-
-async function copyOutput() {
-  if (!output.value.trim()) {
-    setStatus("Nothing to copy.");
-    return;
-  }
-
-  try {
-    await navigator.clipboard.writeText(output.value);
-    setStatus("Output copied successfully!");
-  } catch (error) {
-    output.select();
-    setStatus("Please copy the selected text manually.");
-  }
-}
-
-function clearText() {
-  input.value = "";
-  output.value = "";
-  updateCounters();
-  setStatus("All text cleared.");
-}
-
-function countWords(text) {
-  return text.trim() ? text.trim().split(/\s+/).length : 0;
-}
-
-function updateCounters() {
-  document.getElementById("inputCount").textContent =
-    countWords(input.value) + " words | " +
-    input.value.length + " characters";
-
-  document.getElementById("outputCount").textContent =
-    countWords(output.value) + " words | " +
-    output.value.length + " characters";
-}
-
-function setStatus(message) {
-  const status = document.getElementById("status");
-  if (status) status.textContent = message;
-}
-
-input.addEventListener("input", updateCounters);
-output.addEventListener("input", updateCounters);
-
-updateCounters();
-    
-function generateMultipleVariations() {
-    const text = input.value.trim();
-
-    if (!text) {
-        setStatus("Please enter an article first.");
-        return;
-    }
-
-    const count = Number(
-        document.getElementById("variationCount").value
-    );
-
-    const variations = [];
-
-    for (let i = 0; i < count; i++) {
-        let result = spinSpintax(text);
-        result = replaceWords(result);
-
-        variations.push(
-            "VARIATION " + (i + 1) + "\n\n" + result
-        );
-    }
-
-    output.value = variations.join(
-        "\n\n--------------------------\n\n"
-    );
-
-    updateCounters();
-
-    setStatus(count + " article variations generated!");
-}
-
-</script>
 
 </body>
 </html>
