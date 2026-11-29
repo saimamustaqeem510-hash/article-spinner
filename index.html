@@ -1,0 +1,403 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Free online article spinner and text rewriting tool. Create multiple article variations with ease.">
+<title>Article Spinner - Free Online Article Rewriter</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f9fc;
+    color: #172033;
+    line-height: 1.6;
+}
+
+header {
+    background: #ffffff;
+    border-bottom: 1px solid #e8edf4;
+    padding: 17px 6%;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    color: #2463eb;
+}
+
+nav a {
+    text-decoration: none;
+    color: #344054;
+    margin-left: 20px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: #2463eb;
+}
+
+.hero {
+    text-align: center;
+    padding: 65px 20px 35px;
+}
+
+.hero h1 {
+    font-size: 40px;
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #2463eb;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: auto;
+    color: #667085;
+    font-size: 16px;
+}
+
+.tool {
+    max-width: 1100px;
+    margin: 25px auto 65px;
+    padding: 25px;
+    background: white;
+    border: 1px solid #e5eaf1;
+    border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(20,40,80,0.05);
+}
+
+.tool h2 {
+    margin-bottom: 8px;
+    font-size: 23px;
+}
+
+.tool-desc {
+    color: #667085;
+    margin-bottom: 22px;
+}
+
+.editor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.editor label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+textarea {
+    width: 100%;
+    height: 260px;
+    padding: 15px;
+    resize: vertical;
+    border: 1px solid #d8e0ec;
+    border-radius: 9px;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    outline: none;
+}
+
+textarea:focus {
+    border-color: #2463eb;
+}
+
+.counter {
+    color: #667085;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+button {
+    border: none;
+    padding: 12px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.primary {
+    background: #2463eb;
+    color: white;
+}
+
+.primary:hover {
+    background: #174fc5;
+}
+
+.secondary {
+    background: #edf2fa;
+    color: #26364f;
+}
+
+.status {
+    margin-top: 15px;
+    color: #16834a;
+    font-size: 14px;
+}
+
+.features {
+    text-align: center;
+    padding: 45px 20px;
+    background: white;
+}
+
+.features h2 {
+    font-size: 29px;
+    margin-bottom: 25px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.feature {
+    padding: 25px;
+    border: 1px solid #e5eaf1;
+    border-radius: 10px;
+}
+
+.feature h3 {
+    margin-bottom: 8px;
+    color: #2463eb;
+}
+
+.feature p {
+    color: #667085;
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #111d33;
+    color: white;
+    font-size: 14px;
+}
+
+@media(max-width: 700px) {
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .editor {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    nav a {
+        margin: 5px 8px;
+    }
+
+    .tool {
+        margin: 20px 12px 45px;
+        padding: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+    <div class="logo">ArticleSpinner</div>
+    <div>
+        <a href="#">Home</a>
+        <a href="#spinner">Article Spinner</a>
+        <a href="#features">Features</a>
+    </div>
+</nav>
+</header>
+
+<section class="hero">
+    <h1>Free Online <span>Article Spinner</span></h1>
+    <p>
+        Rewrite and spin your articles with an easy-to-use
+        online text tool. Create different text variations
+        in just a few clicks.
+    </p>
+</section>
+
+<section class="tool" id="spinner">
+    <h2>Article Spinner Tool</h2>
+    <p class="tool-desc">
+        Enter your article below and create text variations.
+    </p>
+
+    <div class="editor">
+        <div>
+            <label for="inputText">Original Article</label>
+            <textarea id="inputText"
+                placeholder="Paste your article here..."></textarea>
+            <div class="counter" id="inputCount">
+                0 words | 0 characters
+            </div>
+        </div>
+
+        <div>
+            <label for="outputText">Spun Article</label>
+            <textarea id="outputText"
+                placeholder="Your spun article will appear here..."></textarea>
+            <div class="counter" id="outputCount">
+                0 words | 0 characters
+            </div>
+        </div>
+    </div>
+
+    <div class="actions">
+        <button class="primary" onclick="spinArticle()">
+            Spin Article
+        </button>
+
+        <button class="secondary" onclick="copyOutput()">
+            Copy Output
+        </button>
+
+        <button class="secondary" onclick="clearText()">
+            Clear All
+        </button>
+    </div>
+
+    <p class="status" id="status"></p>
+</section>
+
+<section class="features" id="features">
+    <h2>Why Use Article Spinner?</h2>
+
+    <div class="feature-grid">
+        <div class="feature">
+            <h3>Easy to Use</h3>
+            <p>Simple interface for quick article editing.</p>
+        </div>
+
+        <div class="feature">
+            <h3>Free Access</h3>
+            <p>Use the basic text tool without registration.</p>
+        </div>
+
+        <div class="feature">
+            <h3>Fast Results</h3>
+            <p>Generate text variations with one click.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 ArticleSpinner. All Rights Reserved.</p>
+</footer>
+
+<script>
+const input = document.getElementById("inputText");
+const output = document.getElementById("outputText");
+
+function countWords(text) {
+    const trimmed = text.trim();
+    return trimmed ? trimmed.split(/\s+/).length : 0;
+}
+
+function updateCounters() {
+    document.getElementById("inputCount").textContent =
+        countWords(input.value) + " words | " +
+        input.value.length + " characters";
+
+    document.getElementById("outputCount").textContent =
+        countWords(output.value) + " words | " +
+        output.value.length + " characters";
+}
+
+input.addEventListener("input", updateCounters);
+output.addEventListener("input", updateCounters);
+
+function spinArticle() {
+    const text = input.value.trim();
+
+    if (!text) {
+        document.getElementById("status").textContent =
+            "Please enter an article first.";
+        return;
+    }
+
+    // This is a basic demo, not an advanced spinner.
+    const sentences = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [text];
+
+    output.value = sentences.map(sentence => {
+        return sentence.trim();
+    }).join(" ");
+
+    updateCounters();
+
+    document.getElementById("status").textContent =
+        "Demo output generated. Advanced spinning engine will be added later.";
+}
+
+async function copyOutput() {
+    if (!output.value.trim()) {
+        document.getElementById("status").textContent =
+            "Nothing to copy.";
+        return;
+    }
+
+    try {
+        await navigator.clipboard.writeText(output.value);
+        document.getElementById("status").textContent =
+            "Output copied successfully!";
+    } catch (error) {
+        output.select();
+        document.getElementById("status").textContent =
+            "Select and copy the output manually.";
+    }
+}
+
+function clearText() {
+    input.value = "";
+    output.value = "";
+    updateCounters();
+
+    document.getElementById("status").textContent =
+        "All text cleared.";
+}
+</script>
+
+</body>
+</html>
