@@ -305,5 +305,216 @@ footer {
     </button>
 </div>
 
+<script>
+const input = document.getElementById("inputText");
+const output = document.getElementById("outputText");
+
+const synonyms = {
+  good: ["great", "excellent", "positive"],
+  bad: ["poor", "negative", "unfavorable"],
+  important: ["essential", "significant", "valuable"],
+  easy: ["simple", "straightforward"],
+  fast: ["quick", "rapid", "speedy"],
+  beautiful: ["attractive", "lovely", "appealing"],
+  big: ["large", "huge", "substantial"],
+  small: ["tiny", "little", "compact"],
+  help: ["assist", "support", "guide"],
+  improve: ["enhance", "upgrade", "develop"],
+  useful: ["helpful", "beneficial", "valuable"],
+  create: ["produce", "develop", "generate"],
+  use: ["utilize", "apply", "employ"],
+  buy: ["purchase", "acquire"],
+  start: ["begin", "launch"],
+  show: ["display", "present"],
+  make: ["build", "create", "produce"],
+  learn: ["study", "understand"],
+  choose: ["select", "pick"],
+  popular: ["famous", "well-known"],
+  article: ["content", "post", "write-up"],
+  website: ["site", "web platform"],
+  service: ["solution", "offering"],
+  quality: ["standard", "excellence"],
+  effective: ["successful", "productive"],
+  reliable: ["dependable", "trustworthy"],
+  simple: ["easy", "basic"],
+  modern: ["contemporary", "current"],
+  information: ["details", "knowledge"],
+  method: ["approach", "technique"],
+  result: ["outcome", "effect"],
+  option: ["choice", "alternative"],
+  provide: ["offer", "deliver"],
+  need: ["require", "want"],
+  clear: ["understandable", "obvious"]
+};
+
+function randomChoice(items) {
+  return items[Math.floor(Math.random() * items.length)];
+}
+
+function matchCase(original, replacement) {
+  if (original === original.toUpperCase()) {
+    return replacement.toUpperCase();
+  }
+
+  if (original[0] === original[0].toUpperCase()) {
+    return replacement[0].toUpperCase() + replacement.slice(1);
+  }
+
+  return replacement;
+}
+
+function replaceWords(text) {
+  return text.replace(/\b[A-Za-z]+\b/g, word => {
+    const choices = synonyms[word.toLowerCase()];
+    if (!choices) return word;
+    return matchCase(word, randomChoice(choices));
+  });
+}
+
+function findClosingBrace(text, start) {
+  let depth = 0;
+
+  for (let i = start; i < text.length; i++) {
+    if (text[i] === "{") depth++;
+    if (text[i] === "}") {
+      depth--;
+      if (depth === 0) return i;
+    }
+  }
+
+  return -1;
+}
+
+function splitOptions(text) {
+  const options = [];
+  let depth = 0;
+  let start = 0;
+
+  for (let i = 0; i < text.length; i++) {
+    if (text[i] === "{") depth++;
+    else if (text[i] === "}") depth--;
+    else if (text[i] === "|" && depth === 0) {
+      options.push(text.slice(start, i));
+      start = i + 1;
+    }
+  }
+
+  options.push(text.slice(start));
+  return options;
+}
+
+function spinSpintax(text) {
+  let result = "";
+  let i = 0;
+
+  while (i < text.length) {
+    if (text[i] === "{") {
+      const end = findClosingBrace(text, i);
+
+      if (end !== -1) {
+        const inside = text.slice(i + 1, end);
+        const options = splitOptions(inside);
+
+        if (options.length > 1) {
+          result += spinSpintax(randomChoice(options));
+        } else {
+          result += "{" + spinSpintax(inside) + "}";
+        }
+
+        i = end + 1;
+        continue;
+      }
+    }
+
+    result += text[i];
+    i++;
+  }
+
+  return result;
+}
+
+function generateArticleSpintax() {
+  const text = input.value.trim();
+
+  if (!text) {
+    setStatus("Please enter an article first.");
+    return;
+  }
+
+  output.value = text.replace(/\b[A-Za-z]+\b/g, word => {
+    const choices = synonyms[word.toLowerCase()];
+    if (!choices) return word;
+
+    const variations = choices.map(item =>
+      matchCase(word, item)
+    );
+
+    return "{" + [word, ...variations].join("|") + "}";
+  });
+
+  updateCounters();
+  setStatus("Spintax generated successfully!");
+}
+
+function spinArticle() {
+  const text = input.value.trim();
+
+  if (!text) {
+    setStatus("Please enter an article first.");
+    return;
+  }
+
+  output.value = replaceWords(spinSpintax(text));
+  updateCounters();
+  setStatus("Article variation generated!");
+}
+
+async function copyOutput() {
+  if (!output.value.trim()) {
+    setStatus("Nothing to copy.");
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(output.value);
+    setStatus("Output copied successfully!");
+  } catch (error) {
+    output.select();
+    setStatus("Please copy the selected text manually.");
+  }
+}
+
+function clearText() {
+  input.value = "";
+  output.value = "";
+  updateCounters();
+  setStatus("All text cleared.");
+}
+
+function countWords(text) {
+  return text.trim() ? text.trim().split(/\s+/).length : 0;
+}
+
+function updateCounters() {
+  document.getElementById("inputCount").textContent =
+    countWords(input.value) + " words | " +
+    input.value.length + " characters";
+
+  document.getElementById("outputCount").textContent =
+    countWords(output.value) + " words | " +
+    output.value.length + " characters";
+}
+
+function setStatus(message) {
+  const status = document.getElementById("status");
+  if (status) status.textContent = message;
+}
+
+input.addEventListener("input", updateCounters);
+output.addEventListener("input", updateCounters);
+
+updateCounters();
+</script>
+
 </body>
 </html>
