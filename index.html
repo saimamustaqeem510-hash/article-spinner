@@ -302,7 +302,21 @@ footer {
 
     <button class="secondary" onclick="clearText()">
         Clear All
+    </button> 
+<div style="margin-top:15px;">
+    <label for="variationCount">Number of Variations</label>
+
+    <select id="variationCount">
+        <option value="5">5 Variations</option>
+        <option value="10">10 Variations</option>
+        <option value="20">20 Variations</option>
+    </select>
+
+    <button class="primary" onclick="generateMultipleVariations()">
+        Generate Multiple Articles
     </button>
+</div>
+
 </div>
 
 <script>
@@ -514,6 +528,39 @@ input.addEventListener("input", updateCounters);
 output.addEventListener("input", updateCounters);
 
 updateCounters();
+    
+function generateMultipleVariations() {
+    const text = input.value.trim();
+
+    if (!text) {
+        setStatus("Please enter an article first.");
+        return;
+    }
+
+    const count = Number(
+        document.getElementById("variationCount").value
+    );
+
+    const variations = [];
+
+    for (let i = 0; i < count; i++) {
+        let result = spinSpintax(text);
+        result = replaceWords(result);
+
+        variations.push(
+            "VARIATION " + (i + 1) + "\n\n" + result
+        );
+    }
+
+    output.value = variations.join(
+        "\n\n--------------------------\n\n"
+    );
+
+    updateCounters();
+
+    setStatus(count + " article variations generated!");
+}
+
 </script>
 
 </body>
